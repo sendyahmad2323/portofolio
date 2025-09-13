@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}Tentang - Portfolio{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 6rem;">
+    <h2>Tentang Saya</h2>
+    <div class="grid grid-2">
+        <div class="card">
+            <h3>🚀 Siapa Saya</h3>
+            <p>Saya adalah seorang Full Stack Developer yang passionate dalam menciptakan solusi digital inovatif. Dengan pengalaman dalam berbagai teknologi modern, saya selalu berusaha memberikan yang terbaik dalam setiap proyek.</p>
+            <p style="margin-top: 1rem;">Saya percaya bahwa kode yang baik tidak hanya berfungsi dengan sempurna, tetapi juga elegan dan mudah dipahami.</p>
+        </div>
+        <div class="card">
+            <h3>💼 Pengalaman</h3>
+            {% for experience in experiences %}
+            <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <h4>{{ experience.position }}</h4>
+                <p style="color: var(--accent); font-weight: bold;">{{ experience.company }}</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                    {{ experience.start_date|date:"M Y" }} - 
+                    {% if experience.current %}
+                        Sekarang
+                    {% else %}
+                        {{ experience.end_date|date:"M Y" }}
+                    {% endif %}
+                </p>
+                <p>{{ experience.description }}</p>
+            </div>
+            {% empty %}
+            <div>
+                <h4>Full Stack Developer</h4>
+                <p style="color: var(--accent); font-weight: bold;">Tech Startup</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">Jan 2023 - Sekarang</p>
+                <p>Mengembangkan aplikasi web menggunakan Django, Html, Css, Js dan Kotlin, mengelola database MySQL dan PostgreSQL, dan mengimplementasikan arsitektur microservices.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Skills Section -->
+    <div style="margin-top: 4rem;">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Keahlian Teknis</h2>
+        <div class="grid grid-2">
+            {% for category, skills in skills_by_category.items %}
+            <div class="card">
+                <h3>
+                    {% if category == 'frontend' %}
+                        🎨 Frontend
+                    {% elif category == 'backend' %}
+                        🚀 Backend  
+                    {% elif category == 'database' %}
+                        🗄️ Database
+                    {% elif category == 'tools' %}
+                        🛠️ Tools
+                    {% else %}
+                        {{ category|title }}
+                    {% endif %}
+                </h3>
+                {% for skill in skills %}
+                <div style="margin: 1rem 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>{{ skill.icon }} {{ skill.name }}</span>
+                        <span>{{ skill.proficiency }}%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-percentage="{{ skill.proficiency }}" style="width: 0%;">
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% empty %}
+            <!-- Default skills if no data -->
+            <div class="card">
+                <h3>🚀 Backend</h3>
+                <div style="margin: 1rem 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>🐍 Python</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-percentage="90" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div style="margin: 1rem 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>🎸 Django</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-percentage="85" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🎨 Frontend</h3>
+                <div style="margin: 1rem 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>⚡ JavaScript</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-percentage="80" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div style="margin: 1rem 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>⚛️ React</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-percentage="75" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
